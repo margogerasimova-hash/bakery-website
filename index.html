@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тепла скибка: крафтова пекарня</title>
+<meta name="description" content="Крафтова пекарня: хліб на заквасці, круасани й торти на замовлення">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500..800&display=swap">
+<style>
+/* Кольори */
+:root{--crust:#5a3418;--amber:#f2a93b;--cream:#fdf6ea;--sand:#ecd9bc;--white:#ffffff}
+
+/* Загальне. Спершу телефон, нижче зміни для комп'ютера */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--crust);font:500 18px/1.4 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums}
+img{display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1{font-size:48px;line-height:1.1;font-weight:800}
+h2{font-size:30px;line-height:1.2;font-weight:800}
+h3{font-size:24px;line-height:1.25;font-weight:700}
+a:focus-visible,button:focus-visible{outline:3px solid var(--crust);outline-offset:3px;box-shadow:0 0 0 3px var(--cream)}
+.tel{white-space:nowrap}
+.wrap{max-width:1208px;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+
+/* Шапка */
+.header{border-bottom:1px solid var(--sand)}
+.header__in{max-width:1208px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.brand{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px;margin:12px 0 12px 20px;font-size:20px;line-height:1.25;font-weight:800}
+.logo{flex:none;width:52px;height:52px}
+.menu-btn{height:52px;margin:12px 20px;padding:0 20px;border:2px solid var(--crust);border-radius:12px;background:transparent;color:var(--crust);font:700 18px/1.4 "Playfair Display",Georgia,serif;cursor:pointer}
+.nav{display:none;width:100%}
+.nav.is-open{display:block}
+.nav a{display:block;min-height:56px;padding:16px 20px;border-top:1px solid var(--sand);font-size:20px;text-decoration:none}
+.nav a:hover,.header__tel:hover{text-decoration:underline}
+.header__tel{width:100%;padding:12px 20px;border-top:1px solid var(--sand);font-size:20px;font-weight:700;text-align:center;text-decoration:none}
+
+/* Кнопки */
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 16px;border:2px solid var(--amber);border-radius:12px;background:var(--amber);color:var(--crust);font-size:20px;line-height:1.4;font-weight:800;text-align:center;text-decoration:none}
+.btn:hover{background:var(--crust);border-color:var(--crust);color:var(--cream)}
+.btn:active{background:var(--crust);border-color:var(--amber);color:var(--amber)}
+.btn--line,.btn--line:hover,.btn--line:active{background:transparent;border-color:currentColor;color:inherit}
+.btn--line:hover{text-decoration:underline}
+
+/* Перший екран */
+.hero{position:relative;background:var(--crust);color:var(--cream)}
+.hero__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.hero__shade{position:absolute;inset:0;background:var(--crust);opacity:.75}
+.hero__in{position:relative;max-width:1208px;margin:0 auto;padding:32px 20px 80px;display:flex;flex-direction:column;gap:20px}
+.hero__hours{font-weight:700}
+.hero__btns{display:flex;flex-direction:column;gap:12px}
+
+/* Фони блоків: візерунок із випічкою і хвилястий верхній край */
+.bg{position:relative}
+.bg::before{content:"";position:absolute;left:0;right:0;top:-19px;height:24px;background-repeat:repeat-x;background-position:50% 0;background-size:32px 24px}
+.bg--cream{background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23ecd9bc' stroke-opacity='1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(48 30) rotate(20)'%3E%3Cpath d='M0 0v62'/%3E%3Cpath d='M0 12c-12-2-14-10-13-16 8 1 13 7 13 16zM0 12c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3Cpath d='M0 26c-12-2-14-10-13-16 8 1 13 7 13 16zM0 26c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3Cpath d='M0 40c-12-2-14-10-13-16 8 1 13 7 13 16zM0 40c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3C/g%3E%3Cg transform='translate(140 24) rotate(-12)'%3E%3Cpath d='M0 40C-2 14 18 0 38 0s40 14 38 40c-8 4-15 1-19-6-4-8-10-12-19-12s-15 4-19 12c-4 7-11 10-19 6z'/%3E%3Cpath d='M24 3l4 20M52 3l-4 20M8 16l12 16M68 16L56 32'/%3E%3C/g%3E%3Cg transform='translate(22 150) rotate(-8)'%3E%3Cpath d='M10 48V28C-4 20 4 0 22 0h36c18 0 26 20 12 28v20z'/%3E%3Cpath d='M26 12l-6 12M42 12l-6 12M58 12l-6 12'/%3E%3C/g%3E%3Cg transform='translate(150 136) rotate(10)'%3E%3Cpath d='M6 36h48l-7 30H13z'/%3E%3Cpath d='M4 36c-6-10 2-18 10-18C14 6 24 2 30 2s16 4 16 16c8 0 16 8 10 18M22 38l3 26M38 38l-3 26'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0/240px}
+.bg--sand{background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23fdf6ea' stroke-opacity='0.4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(48 30) rotate(20)'%3E%3Cpath d='M0 0v62'/%3E%3Cpath d='M0 12c-12-2-14-10-13-16 8 1 13 7 13 16zM0 12c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3Cpath d='M0 26c-12-2-14-10-13-16 8 1 13 7 13 16zM0 26c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3Cpath d='M0 40c-12-2-14-10-13-16 8 1 13 7 13 16zM0 40c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3C/g%3E%3Cg transform='translate(140 24) rotate(-12)'%3E%3Cpath d='M0 40C-2 14 18 0 38 0s40 14 38 40c-8 4-15 1-19-6-4-8-10-12-19-12s-15 4-19 12c-4 7-11 10-19 6z'/%3E%3Cpath d='M24 3l4 20M52 3l-4 20M8 16l12 16M68 16L56 32'/%3E%3C/g%3E%3Cg transform='translate(22 150) rotate(-8)'%3E%3Cpath d='M10 48V28C-4 20 4 0 22 0h36c18 0 26 20 12 28v20z'/%3E%3Cpath d='M26 12l-6 12M42 12l-6 12M58 12l-6 12'/%3E%3C/g%3E%3Cg transform='translate(150 136) rotate(10)'%3E%3Cpath d='M6 36h48l-7 30H13z'/%3E%3Cpath d='M4 36c-6-10 2-18 10-18C14 6 24 2 30 2s16 4 16 16c8 0 16 8 10 18M22 38l3 26M38 38l-3 26'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0/240px}
+.bg--crust{background:var(--crust) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23ecd9bc' stroke-opacity='0.15' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(48 30) rotate(20)'%3E%3Cpath d='M0 0v62'/%3E%3Cpath d='M0 12c-12-2-14-10-13-16 8 1 13 7 13 16zM0 12c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3Cpath d='M0 26c-12-2-14-10-13-16 8 1 13 7 13 16zM0 26c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3Cpath d='M0 40c-12-2-14-10-13-16 8 1 13 7 13 16zM0 40c12-2 14-10 13-16-8 1-13 7-13 16z'/%3E%3C/g%3E%3Cg transform='translate(140 24) rotate(-12)'%3E%3Cpath d='M0 40C-2 14 18 0 38 0s40 14 38 40c-8 4-15 1-19-6-4-8-10-12-19-12s-15 4-19 12c-4 7-11 10-19 6z'/%3E%3Cpath d='M24 3l4 20M52 3l-4 20M8 16l12 16M68 16L56 32'/%3E%3C/g%3E%3Cg transform='translate(22 150) rotate(-8)'%3E%3Cpath d='M10 48V28C-4 20 4 0 22 0h36c18 0 26 20 12 28v20z'/%3E%3Cpath d='M26 12l-6 12M42 12l-6 12M58 12l-6 12'/%3E%3C/g%3E%3Cg transform='translate(150 136) rotate(10)'%3E%3Cpath d='M6 36h48l-7 30H13z'/%3E%3Cpath d='M4 36c-6-10 2-18 10-18C14 6 24 2 30 2s16 4 16 16c8 0 16 8 10 18M22 38l3 26M38 38l-3 26'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0/240px;color:var(--cream)}
+.bg--cream::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cpath d='M0 20a16 16 0 0 1 32 0z' fill='%23fdf6ea'/%3E%3C/svg%3E")}
+.bg--sand::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cpath d='M0 20a16 16 0 0 1 32 0z' fill='%23ecd9bc'/%3E%3C/svg%3E")}
+.bg--crust::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cpath d='M0 20a16 16 0 0 1 32 0z' fill='%235a3418'/%3E%3C/svg%3E")}
+
+/* Картки */
+.card{overflow:hidden;color:var(--crust);border:1px solid var(--sand);border-radius:16px;background:var(--white)}
+.photo{width:100%;height:220px;object-fit:cover;background:var(--sand)}
+.card__body{display:flex;flex-direction:column;gap:12px;padding:20px}
+.price{font-size:22px;line-height:1.3;font-weight:800}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.gallery .photo{border-radius:16px}
+
+/* Як замовити: кроки зі стрілками */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.step{position:relative;display:flex}
+.step .card{flex:1;min-width:0;display:flex}
+.step__top{flex:none;width:80px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--crust);color:var(--cream)}
+.step__num{font-size:48px;line-height:1;font-weight:800}
+.step svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step__icon{width:48px;height:48px}
+.step .card__body{flex:1;min-width:0;padding:20px 16px;justify-content:center;overflow-wrap:break-word}
+.step__arrow{position:absolute;z-index:1;left:20px;bottom:-36px;width:40px;height:40px;padding:8px;border:1px solid var(--sand);border-radius:50%;background:var(--cream)}
+
+/* Контакти */
+.contacts .grid>div{display:flex;flex-direction:column;gap:8px}
+.map{position:relative;height:240px;margin:0;overflow:hidden;border-radius:16px;background:var(--cream)}
+.map img{width:100%;height:100%;object-fit:cover}
+.map figcaption{position:absolute;left:12px;bottom:12px;padding:8px 16px;border-radius:12px;background:var(--cream)}
+
+/* Закріплена кнопка, лише на телефоні */
+.bar{position:sticky;bottom:0;z-index:10;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--sand);background:var(--cream)}
+.bar[hidden]{display:none}
+
+/* Комп'ютер і широкий планшет */
+@media (min-width:768px){
+h1{font-size:56px;max-width:640px}
+h2{font-size:36px}
+.wrap{padding:80px 24px;gap:32px}
+.grid,.gallery{gap:24px}
+.header__in{flex-wrap:nowrap;gap:32px;padding:16px 24px}
+.brand{flex:none;margin:0;font-size:24px}
+.logo{width:56px;height:56px}
+.menu-btn,.bar{display:none}
+.nav,.nav.is-open{display:flex;flex-wrap:wrap;gap:0 32px;width:auto}
+.nav a{min-height:0;padding:12px 0;border:0;font-size:18px}
+.header__tel{width:auto;padding:12px 0;border:0;font-size:18px}
+.hero__in{min-height:520px;padding:80px 24px;justify-content:center;align-items:flex-start;gap:24px}
+.hero__lead{max-width:560px;font-size:22px;line-height:1.45}
+.hero__btns{flex-direction:row;flex-wrap:wrap;gap:16px}
+.btn{padding:12px 32px}
+.card__body{padding:24px}
+.contacts .grid>div{gap:16px;font-size:20px}
+.contacts .btn{align-self:flex-start;min-height:0;padding:0;border:0;font-weight:700;text-decoration:underline}
+.map{height:320px}
+}
+/* Три кроки в ряд */
+@media (min-width:1024px){
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.step .card{flex-direction:column}
+.step__top{width:auto;padding:20px 24px;flex-direction:row;justify-content:space-between}
+.step__num{font-size:80px}
+.step__icon{width:80px;height:80px}
+.step .card__body{padding:24px;justify-content:flex-start}
+.step__arrow{left:auto;right:-36px;bottom:auto;top:40px;transform:rotate(-90deg)}
+}
+/* Планшет: меню окремим рядком */
+@media (min-width:768px) and (max-width:1023px){
+.header__in{flex-wrap:wrap;gap:8px 32px}
+.nav,.nav.is-open{order:1;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar{display:none}}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header__in">
+<div class="brand"><img class="logo" src="img/logo.png" alt=""><span>Тепла скибка</span></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+<nav class="nav" id="menu" aria-label="Меню">
+<a href="#vypichka">Випічка</a>
+<a href="#torty">Торти</a>
+<a href="#yak-zamovyty">Як замовити</a>
+<a href="#kontakty">Контакти</a>
+</nav>
+<a class="header__tel tel" href="tel:+380000000000">+38 (000) 000-00-00</a>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<img class="hero__photo" src="img/light/hero.jpg" alt="Вітрина пекарні з хлібом і булочками">
+<div class="hero__shade"></div>
+<div class="hero__in">
+<h1>Свіжий хліб щоранку</h1>
+<p class="hero__lead">Крафтова пекарня: хліб на заквасці, круасани й&nbsp;торти на замовлення</p>
+<p class="hero__hours">Щодня, 8:00–19:00</p>
+<div class="hero__btns">
+<a class="btn" id="hero-call" href="tel:+380000000000">Замовити телефоном</a>
+<a class="btn btn--line" href="#vypichka">Подивитися випічку</a>
+</div>
+</div>
+</section>
+
+<section id="vypichka" class="bg bg--cream">
+<div class="wrap">
+<h2>Наша випічка</h2>
+<div class="grid">
+<article class="card">
+<img class="photo" loading="lazy" src="img/light/bread.jpg" alt="Різні види хліба й булок">
+<div class="card__body">
+<h3>Хліб на заквасці</h3>
+<p class="price">від 80 грн</p>
+<p>Пшеничний і житній, печемо щоранку</p>
+</div>
+</article>
+<article class="card">
+<img class="photo" loading="lazy" src="img/light/croissants.jpg" alt="Рум’яні круасани на пергаменті" style="object-position:50% 42%">
+<div class="card__body">
+<h3>Круасани</h3>
+<p class="price">65 грн</p>
+<p>На вершковому маслі</p>
+</div>
+</article>
+<article class="card">
+<img class="photo" loading="lazy" src="img/light/cupcakes.jpg" alt="Капкейки з рожевим кремом і полуницею" style="object-position:50% 75%">
+<div class="card__body">
+<h3>Капкейки</h3>
+<p class="price">75 грн</p>
+<p>З полуницею та вершковим кремом</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="torty" class="bg bg--sand">
+<div class="wrap">
+<h2>Торти на замовлення</h2>
+<div class="grid">
+<article class="card">
+<img class="photo" loading="lazy" src="img/light/cake-berry.jpg" alt="Ягідний торт із малиною та вершковим кремом" style="object-position:50% 40%">
+<div class="card__body">
+<h3>Ягідний</h3>
+<p class="price">700 грн за кг</p>
+<p>Вага: від 1 кг</p>
+<p>Замовляти: за 2 дні</p>
+</div>
+</article>
+<article class="card">
+<img class="photo" loading="lazy" src="img/light/cake-chocolate.jpg" alt="Шоколадний торт із глазур’ю та вишнями" style="object-position:50% 60%">
+<div class="card__body">
+<h3>Шоколадний</h3>
+<p class="price">650 грн за кг</p>
+<p>Вага: від 1 кг</p>
+<p>Замовляти: за 2 дні</p>
+</div>
+</article>
+<article class="card">
+<img class="photo" loading="lazy" src="img/light/cake-honey.jpg" alt="Шматок медовика з білим кремом" style="object-position:50% 60%">
+<div class="card__body">
+<h3>Медовик</h3>
+<p class="price">600 грн за кг</p>
+<p>Вага: від 1,5 кг</p>
+<p>Замовляти: за 3 дні</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="halereia" class="bg bg--crust">
+<div class="wrap">
+<h2>Фотогалерея</h2>
+<div class="gallery">
+<img class="photo" loading="lazy" src="img/light/interior.jpg" alt="Прилавок пекарні з випічкою, дерев’яні стіни й лампочки" style="object-position:50% 48%">
+<img class="photo" loading="lazy" src="img/light/cakes.jpg" alt="Вітрина з ягідними тортами й тістечками" style="object-position:50% 48%">
+<img class="photo" loading="lazy" src="img/light/dough.jpg" alt="Руки замішують тісто на столі, посипаному борошном">
+<img class="photo" loading="lazy" src="img/light/loaves.jpg" alt="Хліб із хрусткою скоринкою">
+</div>
+</div>
+</section>
+
+<section id="yak-zamovyty" class="bg bg--cream">
+<div class="wrap">
+<h2>Як замовити</h2>
+<ol class="steps">
+<li class="step">
+<div class="card">
+<div class="step__top" aria-hidden="true"><span class="step__num">1</span><svg class="step__icon" viewBox="0 0 48 48"><path d="M15 6h-5a4 4 0 0 0-4 4c0 18 14 32 32 32a4 4 0 0 0 4-4v-5l-9-4-4 4c-6-3-11-8-14-14l4-4z"/><path d="M29 6a13 13 0 0 1 13 13M29 13a6 6 0 0 1 6 6"/></svg></div>
+<div class="card__body">
+<h3>Зателефонувати</h3>
+<p><a class="tel" href="tel:+380000000000">+38 (000) 000-00-00</a></p>
+</div>
+</div>
+<svg class="step__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+</li>
+<li class="step">
+<div class="card">
+<div class="step__top" aria-hidden="true"><span class="step__num">2</span><svg class="step__icon" viewBox="0 0 48 48"><path d="M24 14V9M24 5v0M10 26v-8a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v8M6 40V30a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v10M3 41h42"/><path d="M10 19c3 4 6 4 9 0 3 4 7 4 10 0 3 4 6 4 9 0"/></svg></div>
+<div class="card__body">
+<h3>Назвати випічку й&nbsp;день</h3>
+<p>Торти замовляють за <span class="tel">2–3 дні</span></p>
+</div>
+</div>
+<svg class="step__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+</li>
+<li class="step">
+<div class="card">
+<div class="step__top" aria-hidden="true"><span class="step__num">3</span><svg class="step__icon" viewBox="0 0 48 48"><path d="M8 16h32l-3 27H11z"/><path d="M17 21v-8a7 7 0 0 1 14 0v8"/><path d="M18 33c0-4 3-6 6-6s6 2 6 6z"/></svg></div>
+<div class="card__body">
+<h3>Забрати в&nbsp;пекарні</h3>
+<p>вул. Прикладна, 1</p>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="kontakty" class="contacts bg bg--sand">
+<div class="wrap">
+<h2>Контакти</h2>
+<div class="grid">
+<div>
+<h3>Адреса</h3>
+<p>вул. Прикладна, 1</p>
+</div>
+<div>
+<h3>Години роботи</h3>
+<p>Щодня, 8:00–19:00</p>
+</div>
+<div>
+<h3>Телефон</h3>
+<a class="btn btn--line tel" href="tel:+380000000000">+38 (000) 000-00-00</a>
+</div>
+</div>
+<!-- Фото карти для прикладу. Коли буде справжня адреса, замініть figure на карту -->
+<figure class="map">
+<img loading="lazy" src="img/light/map.jpg" alt="Стара карта міста з вулицями й річкою">
+<figcaption>Карта для прикладу</figcaption>
+</figure>
+</div>
+</section>
+</main>
+
+<div class="bar" hidden>
+<a class="btn" href="tel:+380000000000">Замовити телефоном</a>
+</div>
+
+<script>
+// Меню на телефоні
+const menuBtn = document.querySelector('.menu-btn');
+const nav = document.querySelector('.nav');
+function setMenu(open) {
+  nav.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Закрити' : 'Меню';
+}
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+// Закріплена кнопка з'являється, коли верхню вже прокручено
+const bar = document.querySelector('.bar');
+new IntersectionObserver((list) => {
+  const last = list[list.length - 1];
+  bar.hidden = last.isIntersecting || last.boundingClientRect.top > 0;
+}).observe(document.getElementById('hero-call'));
+</script>
+</body>
+</html>
