@@ -28,6 +28,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--crust);outline-offs
 .wrap{max-width:1208px;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;gap:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
 
+/* Святковий банер */
+.banner{padding:12px 20px;background:var(--crust);color:var(--cream);font-weight:700;text-align:center}
+
 /* Шапка */
 .header{border-bottom:1px solid var(--sand)}
 .header__in{max-width:1208px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -137,6 +140,7 @@ h2{font-size:36px}
 </head>
 <body>
 <header class="header">
+<p class="banner">Святкові торти: замовляйте заздалегідь</p>
 <div class="header__in">
 <div class="brand"><img class="logo" src="img/logo.png" alt=""><span>Тепла скибка</span></div>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
