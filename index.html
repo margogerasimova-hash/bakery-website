@@ -93,6 +93,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--crust);outline-offs
 .map img{width:100%;height:100%;object-fit:cover}
 .map figcaption{position:absolute;left:12px;bottom:12px;padding:8px 16px;border-radius:12px;background:var(--cream)}
 
+/* Примітка внизу сторінки */
+.footer{padding:20px;background:var(--crust);color:var(--cream);text-align:center}
+
 /* Закріплена кнопка, лише на телефоні */
 .bar{position:sticky;bottom:0;z-index:10;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--sand);background:var(--cream)}
 .bar[hidden]{display:none}
@@ -310,6 +313,10 @@ h2{font-size:36px}
 </div>
 </section>
 </main>
+
+<footer class="footer">
+<p>Навчальний приклад: пекарню, ціни, адресу й&nbsp;телефон вигадано</p>
+</footer>
 
 <div class="bar" hidden>
 <a class="btn" href="tel:+380000000000">Замовити телефоном</a>
